@@ -1,20 +1,70 @@
 import { site } from '@/data/site';
 
-// AI assistants and AI search crawlers. "*" already allows them; naming them
-// makes the choice explicit. To block one, move it into its own rule with
-// disallow: '/'.
-export const AI_CRAWLERS = [
-  'GPTBot',
+// Search, AI, social preview, SEO tool and other crawlers. "*" already allows
+// them; naming them makes the choice explicit. To block one, remove it here and
+// give it its own rule with disallow: '/'.
+export const NAMED_CRAWLERS = [
+  'Googlebot',
+  'Googlebot-Image',
+  'Googlebot-News',
+  'Googlebot-Video',
+  'GoogleOther',
+  'Google-Extended',
+  'Bingbot',
+  'BingPreview',
+  'Applebot',
+  'Applebot-Extended',
+  'DuckDuckBot',
+  'Slurp',
+  'Baiduspider',
+  'YandexBot',
+  'Sogou',
+  'Exabot',
+  'Qwantify',
+  'SeznamBot',
+  'NaverBot',
+  'PetalBot',
   'OAI-SearchBot',
+  'GPTBot',
   'ChatGPT-User',
   'ClaudeBot',
   'Claude-SearchBot',
   'Claude-User',
   'PerplexityBot',
   'Perplexity-User',
-  'Google-Extended',
-  'Applebot-Extended',
+  'meta-externalagent',
+  'meta-webindexer',
+  'meta-externalfetcher',
+  'Amazonbot',
+  'Bytespider',
   'CCBot',
+  'cohere-ai',
+  'AI2Bot',
+  'MistralAI-Index',
+  'YouBot',
+  'facebookexternalhit',
+  'Facebot',
+  'Twitterbot',
+  'LinkedInBot',
+  'Slackbot',
+  'Discordbot',
+  'TelegramBot',
+  'Pinterestbot',
+  'redditbot',
+  'AhrefsBot',
+  'AhrefsSiteAudit',
+  'SemrushBot',
+  'SemrushBot-SA',
+  'MJ12bot',
+  'DotBot',
+  'rogerbot',
+  'BLEXBot',
+  'DataForSeoBot',
+  'serpstatbot',
+  'Screaming Frog SEO Spider',
+  'ia_archiver',
+  'Diffbot',
+  'Feedly',
 ];
 
 export default function robots() {
@@ -25,7 +75,7 @@ export default function robots() {
   return {
     rules: [
       { userAgent: '*', ...access },
-      { userAgent: AI_CRAWLERS, ...access },
+      { userAgent: NAMED_CRAWLERS, ...access },
     ],
     sitemap: `${site.url}/sitemap.xml`,
   };
